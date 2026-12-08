@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { SERVICES } from '../config';
 import { Img } from './ui';
 
@@ -40,15 +40,18 @@ export default function Hero({ onScreening }: { onScreening: () => void }) {
           <Img src={s.hero} alt="" className="slide-img" />
           <div className="slide-shade" />
           <div className="wrap slide-content">
-            <p className="eyebrow">HopeBridge Residential Care LLC</p>
-            <h2>{s.title}</h2>
-            <p>{s.text}</p>
+            <p className="eyebrow">HopeBridge Residential Care LLC · Utah</p>
+            <h1>Empowering Individuals Through Person-Centered Care</h1>
+            <p>
+              We believe in the dignity, independence, and potential of every individual with intellectual and
+              developmental disabilities. <strong>Featured:</strong> {s.title} — {s.text}
+            </p>
             <div className="hero-actions">
-              <a className="btn" href="#services">
-                Explore our services
+              <a className="btn" href="#contact">
+                Contact us
               </a>
               <button className="btn btn-light" onClick={onScreening}>
-                Check if we can help
+                Check eligibility
               </button>
             </div>
           </div>

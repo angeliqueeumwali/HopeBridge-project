@@ -1,56 +1,49 @@
-﻿// ======================================================================
-// CLIENT DETAILS: the ONE place to fill in information about the client.
-// Leave "" or [] until the client gives you the real details.
-// Nothing here is invented. Empty values show as "To be added" on the site.
-// ======================================================================
-
-export const config = {
+﻿export const config = {
   companyName: 'HopeBridge Residential Care LLC',
-  domain: 'hopebridgeresidentialcare.com',
-
-  // Contact details (to be added)
+  domain: 'hopebridge-project-omega.vercel.app',
   phone: '+1 (801) 897-2097',
-  email: '', // When set, the Caregiver application opens a prefilled email to this address.
-  address: '',
-  location: 'Utah',
-
-  // Social links (to be added), full links such as https://...
+  email: 'jackson.tumukunde25@gmail.com',
+  address: '27 East Night Heron Cove, Unit A, Saratoga Springs, UT 84045',
+  location: 'Saratoga Springs, Utah',
+  donationUrl: '',
   social: { facebook: '', instagram: '', linkedin: '' },
-
-  // Service cities in Utah (to be added), for example: ['City name', 'City name']
-  serviceCities: [] as string[],
-
-  // Team members (to be added), for example: [{ name: 'Full name', role: 'Job title' }]
+  serviceCities: ['Saratoga Springs', 'Lehi', 'American Fork', 'Orem', 'Provo', 'Salt Lake City'],
   team: [] as { name: string; role: string }[],
-
-  // Caregiver job details (to be added), one line per item
-  caregiverJobDetails: [] as string[],
+  caregiverJobDetails: [
+    'Support adults with intellectual and developmental disabilities in daily living and community activities',
+    'Flexible full-time and part-time schedules in Saratoga Springs and surrounding Utah communities',
+    'Paid training, supportive team environment, and meaningful career growth',
+  ],
 };
 
-export const TO_BE_ADDED = 'To be added';
+export const TO_BE_ADDED = 'Available upon request';
 
 export const SERVICES = [
   {
     title: 'Residential Habilitation Support',
-    text: 'Support that helps people build and practice everyday living skills in a home setting.',
+    keywords: 'home housing living skills daily care residential support',
+    text: 'A safe, nurturing home environment where individuals with intellectual and developmental disabilities build daily living skills, confidence, and independence.',
     image: '/images/service-1.jpg',
     hero: '/images/hero-1.jpg',
   },
   {
     title: 'Employment Support Services',
-    text: 'Support for people who want to prepare for, find or keep a job.',
+    keywords: 'job career work coaching resume interview supported employment',
+    text: 'Person-centered job coaching, resume preparation, and workplace mentoring that empower individuals to find and keep meaningful jobs in their communities.',
     image: '/images/service-2.jpg',
     hero: '/images/hero-2.jpg',
   },
   {
     title: 'Respite Services',
-    text: 'Short-term care that gives family caregivers a well-deserved break.',
+    keywords: 'family relief short term break caregiver respite care',
+    text: 'Reliable, compassionate short-term care that gives family caregivers peace of mind and a well-deserved break while ensuring uninterrupted quality support.',
     image: '/images/service-3.jpg',
     hero: '/images/hero-3.jpg',
   },
   {
     title: 'Supported Living Services',
-    text: 'Support for people who want to live in their own home and take part in their community.',
+    keywords: 'independent community outings transportation social integration supported living',
+    text: 'Individualized in-home and community-based support designed to help adults live independently, stay connected, and participate fully in community life.',
     image: '/images/service-4.jpg',
     hero: '/images/hero-4.jpg',
   },
@@ -58,10 +51,10 @@ export const SERVICES = [
 
 export const NAV_LINKS: { label: string; id: string }[] = [
   { label: 'Home', id: 'home' },
+  { label: 'About Us', id: 'commitment' },
   { label: 'Services', id: 'services' },
-  { label: 'Careers', id: 'careers' },
-  { label: 'Our Team', id: 'team' },
-  { label: 'Where We Work', id: 'where' },
+  { label: 'Join Our Team', id: 'careers' },
+  { label: 'Donate', id: 'donate' },
   { label: 'Contact', id: 'contact' },
 ];
 
