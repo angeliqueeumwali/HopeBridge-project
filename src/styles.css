@@ -201,3 +201,11 @@ ul { padding-left: 1.2rem; }
 @media (min-width: 900px) {
   .hero { height: min(calc(100svh - 84px), 640px); min-height: 420px; }
 }
+.nav-dropdown { position: relative; display: inline-block; }
+.dropdown-menu { display: none; position: absolute; top: 100%; left: 0; background: #fff; min-width: 240px; box-shadow: 0 8px 20px rgba(0,0,0,0.12); border-radius: 8px; padding: 6px 0; z-index: 1000; border: 1px solid #e5dfd3; }
+.nav-dropdown.open .dropdown-menu, .nav-dropdown:hover .dropdown-menu { display: block; }
+.dropdown-menu a { display: block; padding: 9px 16px; color: #1f2933; text-decoration: none; font-size: 0.92rem; }
+.dropdown-menu a:hover { background: #e8f5e9; color: #1b5e20; }
+.status-banner { margin-top: 12px; padding: 12px 14px; border-radius: 8px; font-size: 0.92rem; line-height: 1.45; }
+.status-banner.success { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; }
+.status-banner.error { background: #ffebee; color: #b71c1c; border: 1px solid #ef9a9a; }

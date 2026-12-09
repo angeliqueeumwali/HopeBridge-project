@@ -2,7 +2,7 @@
 import { SERVICES } from '../config';
 import { Img } from './ui';
 
-export default function Hero({ onScreening }: { onScreening: () => void }) {
+export default function Hero({ onScreening: _onScreening }: { onScreening?: () => void }) {
   const [index, setIndex] = useState(0);
   const [videoOn, setVideoOn] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -36,11 +36,11 @@ export default function Hero({ onScreening }: { onScreening: () => void }) {
         aria-hidden="true"
       />
       {SERVICES.map((s, i) => (
-        <div key={s.title} className={'slide' + (i === index ? ' active' : '')} aria-hidden={i !== index}>
+        <div key={s.id} className={'slide' + (i === index ? ' active' : '')} aria-hidden={i !== index}>
           <Img src={s.hero} alt="" className="slide-img" />
           <div className="slide-shade" />
           <div className="wrap slide-content">
-            <p className="eyebrow">HopeBridge Residential Care LLC · Utah</p>
+            <p className="eyebrow">HopeBridge Residential Care LLC · Utah County</p>
             <h1>Empowering Individuals Through Person-Centered Care</h1>
             <p>
               We believe in the dignity, independence, and potential of every individual with intellectual and
@@ -50,9 +50,9 @@ export default function Hero({ onScreening }: { onScreening: () => void }) {
               <a className="btn" href="#contact">
                 Contact us
               </a>
-              <button className="btn btn-light" onClick={onScreening}>
-                Check eligibility
-              </button>
+              <a className="btn btn-light" href="#donate">
+                Donate
+              </a>
             </div>
           </div>
         </div>
@@ -60,7 +60,7 @@ export default function Hero({ onScreening }: { onScreening: () => void }) {
       <div className="dots" role="tablist" aria-label="Slides">
         {SERVICES.map((s, i) => (
           <button
-            key={s.title}
+            key={s.id}
             role="tab"
             aria-selected={i === index}
             aria-label={'Show ' + s.title}
