@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #ebe4d4;
   --card: #faf6ec;
   --green: #2c7c27;
@@ -209,3 +209,7 @@ ul { padding-left: 1.2rem; }
 .status-banner { margin-top: 12px; padding: 12px 14px; border-radius: 8px; font-size: 0.92rem; line-height: 1.45; }
 .status-banner.success { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; }
 .status-banner.error { background: #ffebee; color: #b71c1c; border: 1px solid #ef9a9a; }
+.service-card .media img {
+  object-position: center 35%;
+}
+
