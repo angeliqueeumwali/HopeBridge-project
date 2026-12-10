@@ -91,7 +91,7 @@ export function ServiceDetail({ slug }: { slug: string }) {
       <div className="wrap">
         <a href="#/services" className="back-link">← Back to All Services</a>
         <div className="card pad">
-          <Img src={service.image} alt={service.title} style={{ width: '100%', maxHeight: '360px', objectFit: 'cover', borderRadius: '10px', marginBottom: '1.25rem' }} />
+          <Img src={service.image} alt={service.title} className="service-detail-img" />
           <h1 className="section-title" style={{ marginBottom: '0.75rem' }}>{service.title}</h1>
           <p style={{ fontSize: '1.05rem', fontWeight: 500, marginBottom: '1rem' }}>{service.text}</p>
           <p style={{ lineHeight: 1.75, marginBottom: '1.5rem' }}>{service.details}</p>
@@ -113,7 +113,7 @@ export function Careers({ fullPage = false }: { fullPage?: boolean }) {
     e.preventDefault();
     setStatus('sending');
     try {
-      const res = await fetch(`https://formsubmit.co{config.email}`, {
+      const res = await fetch('https://formsubmit.co' + '/ajax/' + config.email, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ _subject: `New Caregiver Application — ${form.name}`, _captcha: 'false', Name: form.name, Email: form.email, Phone: form.phone, Experience: form.message || 'Not provided' }),
@@ -208,7 +208,7 @@ export function Contact({ fullPage = false }: { fullPage?: boolean }) {
     e.preventDefault();
     setStatus('sending');
     try {
-      const res = await fetch(`https://formsubmit.co{email}`, {
+      const res = await fetch('https://formsubmit.co' + '/ajax/' + email, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ _subject: `${form.topic} — ${form.name}`, _captcha: 'false', Name: form.name, Email: form.email, Phone: form.phone || 'Not provided', Topic: form.topic, Message: form.message }),
@@ -258,3 +258,10 @@ export function Contact({ fullPage = false }: { fullPage?: boolean }) {
     </section>
   );
 }
+
+
+
+
+
+
+
