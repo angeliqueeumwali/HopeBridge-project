@@ -12,29 +12,11 @@ export default function Hero({ onScreening: _onScreening }: { onScreening?: () =
     return () => window.clearInterval(timer);
   }, []);
 
-  useEffect(() => {
-    const v = videoRef.current;
-    if (v) {
-      v.muted = true;
-      v.play().catch(() => {});
-    }
-  }, []);
+  useEffect(() => { const v = videoRef.current; if (v) { v.muted = true; v.play().catch(() => {}); } }, []);
 
   return (
     <section id="home" className={'hero' + (videoOn ? ' has-video' : '')}>
-      <video
-        ref={videoRef}
-        className={'hero-video' + (videoOn ? ' on' : '')}
-        src="/images/hero.mp4"
-        muted
-        loop
-        autoPlay
-        playsInline
-        preload="auto"
-        onCanPlay={() => setVideoOn(true)}
-        onError={() => setVideoOn(false)}
-        aria-hidden="true"
-      />
+      <video ref={videoRef} className={'hero-video' + (videoOn ? ' on' : '')} src="/images/hero.mp4" muted loop autoPlay playsInline preload="auto" onCanPlay={() => setVideoOn(true)} onError={() => setVideoOn(false)} aria-hidden="true" />
       {SERVICES.map((s, i) => (
         <div key={s.id} className={'slide' + (i === index ? ' active' : '')} aria-hidden={i !== index}>
           <Img src={s.hero} alt="" className="slide-img" />
@@ -42,31 +24,17 @@ export default function Hero({ onScreening: _onScreening }: { onScreening?: () =
           <div className="wrap slide-content">
             <p className="eyebrow">HopeBridge Residential Care LLC · Utah County</p>
             <h1>Empowering Individuals Through Person-Centered Care</h1>
-            <p>
-              We believe in the dignity, independence, and potential of every individual with intellectual and
-              developmental disabilities. <strong>Featured:</strong> {s.title} — {s.text}
-            </p>
+            <p>We believe in the dignity, independence, and potential of every individual with intellectual and developmental disabilities. <strong>Featured:</strong> {s.title} — {s.text}</p>
             <div className="hero-actions">
-              <a className="btn" href="#contact">
-                Contact us
-              </a>
-              <a className="btn btn-light" href="#donate">
-                Donate
-              </a>
+              <a className="btn" href="#/contact">Contact Us</a>
+              <a className="btn btn-light" href="#/donate">Donate</a>
             </div>
           </div>
         </div>
       ))}
       <div className="dots" role="tablist" aria-label="Slides">
         {SERVICES.map((s, i) => (
-          <button
-            key={s.id}
-            role="tab"
-            aria-selected={i === index}
-            aria-label={'Show ' + s.title}
-            className={'dot' + (i === index ? ' active' : '')}
-            onClick={() => setIndex(i)}
-          />
+          <button key={s.id} role="tab" aria-selected={i === index} aria-label={'Show ' + s.title} className={'dot' + (i === index ? ' active' : '')} onClick={() => setIndex(i)} />
         ))}
       </div>
     </section>

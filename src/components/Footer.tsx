@@ -1,4 +1,4 @@
-﻿import { config, NAV_LINKS, TO_BE_ADDED } from '../config';
+﻿import { config, TO_BE_ADDED } from '../config';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -12,17 +12,19 @@ export default function Footer() {
         <div>
           <h4>Quick links</h4>
           <ul className="plain">
-            {NAV_LINKS.map((l) => (
-              <li key={l.id}>
-                <a href={'#' + l.id}>{l.label}</a>
-              </li>
-            ))}
+            <li><a href="#/">Home</a></li>
+            <li><a href="#/about">About Us</a></li>
+            <li><a href="#/services">Our Services</a></li>
+            <li><a href="#/careers">Join Our Team</a></li>
+            <li><a href="#/donate">Donate</a></li>
+            <li><a href="#/contact">Contact Us</a></li>
           </ul>
         </div>
         <div>
           <h4>Contact</h4>
           <ul className="plain">
             <li>Phone: {config.phone || TO_BE_ADDED}</li>
+            {config.additionalPhone && <li>Additional Phone: {config.additionalPhone}</li>}
             <li>Email: {config.email || TO_BE_ADDED}</li>
             <li>Address: {config.address || TO_BE_ADDED}</li>
             <li>Location: {config.location}</li>
